@@ -75,10 +75,13 @@ export default function CredibilityPanel({ articleId, versions }) {
       )}
 
       {loading && (
-        <div className="text-center py-8 text-gray-400">
-          <p className="text-sm">Analyzing claims with Wikipedia + Gemini...</p>
-          <p className="text-xs mt-1">This may take 15-30 seconds</p>
-        </div>
+       <div className="text-center py-8 text-gray-400">
+       <div className="w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+       <p className="text-sm">Analyzing claims with Wikipedia + Gemini...</p>
+       <p className="text-xs mt-1 text-yellow-600">
+        ⚠️ This may take up to 60 seconds due to API rate limits
+       </p>
+  </div>
       )}
 
       {results && (

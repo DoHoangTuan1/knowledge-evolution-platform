@@ -1,10 +1,10 @@
 import mongoose from 'mongoose';
 
 const VersionSchema = new mongoose.Schema({
-  articleId: { 
-    type: mongoose.Schema.Types.ObjectId, 
-    ref: 'Article', 
-    required: true 
+  articleId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Article',
+    required: true
   },
   versionNumber: { type: Number, required: true },
   content: { type: String, required: true },

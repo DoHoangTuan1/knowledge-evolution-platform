@@ -12,12 +12,11 @@ const ArticleSchema = new mongoose.Schema({
   updatedAt: { type: Date, default: Date.now },
 });
 
-// Auto-unlock if lock is older than 15 minutes
 ArticleSchema.methods.isLockExpired = function () {
   if (!this.lockedAt) return false;
   const fifteenMinutes = 15 * 60 * 1000;
   return Date.now() - new Date(this.lockedAt).getTime() > fifteenMinutes;
 };
 
-export default mongoose.models.Article || 
+export default mongoose.models.Article ||
   mongoose.model('Article', ArticleSchema);
